@@ -1,4 +1,6 @@
-An online IDE with secure login functionality that allows users to run code, generate new code, refactor existing code, and share it with anyone.
+# Atul Online IDE
+
+Atul Online IDE is a secure coding platform that lets users run code, generate new code, refactor existing code, and share it with anyone.
 
 ![Homepage](Images/Homepage.png)
 
@@ -212,6 +214,24 @@ To see how the release version looks:
 ```
 npm run preview
 ```
+
+## GitHub Pages Deployment (Frontend)
+
+The repository includes `.github/workflows/deploy-frontend-pages.yml` to deploy the `Frontend` app to GitHub Pages automatically on every push to `main`.
+
+Set these repository secrets before deploying:
+- `VITE_BACKEND_API_URL`
+- `VITE_GEMINI_API_URL`
+- `VITE_TEMP_SHARE_URL`
+- `VITE_RECAPTCHA_SITE_KEY`
+- `VITE_GOOGLE_CLIENT_ID`
+
+Then enable Pages in repository settings:
+1. Open **Settings > Pages**
+2. Set **Source** to **GitHub Actions**
+3. Push to `main` and wait for the workflow to finish
+
+> Note: GitHub Pages hosts only the frontend. Backend services (Node/Flask/Redis/MongoDB) need separate hosting.
 
 # Screenshots
 

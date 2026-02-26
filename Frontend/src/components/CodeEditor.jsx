@@ -84,7 +84,7 @@ const CodeEditor = ({
       ? `${formattedTitle} - ${formattedLanguage}`
       : formattedLanguage;
 
-    document.title = `${pageTitle} Editor - Online IDE`;
+    document.title = `${pageTitle} Editor - Atul Online IDE`;
   }, [title, language]);
 
   useEffect(() => {
@@ -767,7 +767,10 @@ const CodeEditor = ({
         if (data?.fileUrl) {
           const url = new URL(data.fileUrl);
           const shareId = url.pathname.split("/").pop();
-          const shareableLink = `${window.location.origin}/${shareId}`;
+          const shareableLink = new URL(
+            `${import.meta.env.BASE_URL}#/${shareId}`,
+            window.location.origin
+          ).toString();
 
           if (isLoggedIn) {
             try {
@@ -1240,3 +1243,5 @@ const CodeEditor = ({
 };
 
 export default CodeEditor;
+
+

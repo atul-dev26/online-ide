@@ -32,8 +32,6 @@ const SharedLinks = () => {
 
   const [itemsPerPage, setItemsPerPage] = useState(getItemsPerPage());
 
-  const baseUrl = window.location.origin;
-
   const buttonColors = [
     "bg-indigo-400",
     "bg-teal-400",
@@ -185,7 +183,10 @@ const SharedLinks = () => {
 
   const handleCopy = async (shareId) => {
     try {
-      const url = `${baseUrl}/${shareId}`;
+      const url = new URL(
+        `${import.meta.env.BASE_URL}#/${shareId}`,
+        window.location.origin
+      ).toString();
       await navigator.clipboard.writeText(url.toString());
     } catch (err) {
       Swal.fire({
@@ -320,7 +321,7 @@ const SharedLinks = () => {
                   <div key={index} className="relative w-full">
                     <div className="flex justify-between items-center w-full">
                       <Link
-                        to={`${baseUrl}/${shareId}`}
+                        to={`/${shareId}`}
                         aria-label={title}
                         title={`${title}\n${
                           new Date(expiryTime).toLocaleString() || ""

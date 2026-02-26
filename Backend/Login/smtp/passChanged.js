@@ -4,14 +4,14 @@ async function sendPassChangeEmail(email) {
 	const mailOptions = {
 		from: process.env.OTP_EMAIL_USER,
 		to: email,
-		subject: 'Online IDE - Password Change Notification',
+		subject: 'Atul Online IDE - Password Change Notification',
 		html: `
             <html>
                 <body>
                     <h2>Password Changed</h2>
-                    <p>Your Online IDE account password has been successfully changed.</p>
+                    <p>Your Atul Online IDE account password has been successfully changed.</p>
                     <p>If you did not request this change, please contact support immediately.</p>
-                    <p>Thank you for using Online IDE.</p>
+                    <p>Thank you for using Atul Online IDE.</p>
                 </body>
             </html>
         `,
@@ -25,3 +25,4 @@ async function sendPassChangeEmail(email) {
 }
 
 module.exports = { sendPassChangeEmail };
+

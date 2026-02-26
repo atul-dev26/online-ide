@@ -22,8 +22,6 @@ const Header = ({ isDarkMode, toggleTheme }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isLoading, setLoading] = useState(true);
 
-  const baseUrl = window.location.origin;
-
   const clearAuthState = () => {
     localStorage.removeItem(LOCAL_STORAGE_TOKEN_KEY);
     localStorage.removeItem(LOCAL_STORAGE_USERNAME_KEY);
@@ -175,18 +173,18 @@ const Header = ({ isDarkMode, toggleTheme }) => {
       <header className="bg-gray-800 text-white p-4 relative z-10">
         <div className="max-w-6xl mx-auto flex justify-between items-center">
           <Link
-            to={`${baseUrl}`}
-            aria-label="Go to Online IDE homepage"
+            to="/"
+            aria-label="Go to Atul Online IDE homepage"
             className="text-2xl ml-2.5 font-bold tracking-wide hover:text-gray-300 transition-colors duration-200 focus:outline-none"
           >
-            Online IDE
+            Atul Online IDE
           </Link>
 
           <nav className="hidden md:flex space-x-6">
             {isLoggedIn ? (
               <>
                 <Link
-                  to={`${baseUrl}/account/${username}`}
+                  to={`/account/${username}`}
                   className="text-lg hover:text-gray-300 hover:underline transition-colors duration-200 focus:outline-none"
                   title={username.trim()}
                   aria-label={`Go to ${formatUsername(username)}'s account`}
@@ -204,14 +202,14 @@ const Header = ({ isDarkMode, toggleTheme }) => {
             ) : (
               <>
                 <Link
-                  to={`${baseUrl}/login`}
+                  to="/login"
                   className="text-lg hover:text-gray-300 hover:underline transition-colors duration-200 focus:outline-none"
                   aria-label="Go to Login page"
                 >
                   Login
                 </Link>
                 <Link
-                  to={`${baseUrl}/register`}
+                  to="/register"
                   className="text-lg hover:text-gray-300 hover:underline transition-colors duration-200 focus:outline-none"
                   aria-label="Go to Register page"
                 >
@@ -252,7 +250,7 @@ const Header = ({ isDarkMode, toggleTheme }) => {
               {isLoggedIn ? (
                 <>
                   <Link
-                    to={`${baseUrl}/account/${username}`}
+                    to={`/account/${username}`}
                     className="block text-lg text-center focus:outline-none hover:text-gray-300"
                     title={username.trim()}
                     aria-label={`Go to ${formatUsername(
@@ -303,3 +301,5 @@ const Header = ({ isDarkMode, toggleTheme }) => {
 };
 
 export default Header;
+
+

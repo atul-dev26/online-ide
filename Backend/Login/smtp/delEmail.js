@@ -4,13 +4,13 @@ async function sendDelEmail(email) {
 	const mailOptions = {
 		from: process.env.OTP_EMAIL_USER,
 		to: email,
-		subject: 'Online IDE - Account Deletion Notice',
+		subject: 'Atul Online IDE - Account Deletion Notice',
 		html: `
             <html>
                 <body>
                     <h2>Account Deleted</h2>
-                    <p>Your Online IDE account has been deleted.</p>
-                    <p>Thank you for having been a part of Online IDE.</p>
+                    <p>Your Atul Online IDE account has been deleted.</p>
+                    <p>Thank you for having been a part of Atul Online IDE.</p>
                 </body>
             </html>
         `,
@@ -24,3 +24,4 @@ async function sendDelEmail(email) {
 }
 
 module.exports = { sendDelEmail  };
+

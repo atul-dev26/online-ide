@@ -136,8 +136,8 @@ const Editor = ({ isDarkMode, value, title, shareIdData }) => {
       : "";
 
     document.title = formattedTitle
-      ? `${capFirst(formattedTitle)} - HTML, CSS, JS Editor - Online IDE`
-      : "HTML, CSS, JS Editor - Online IDE";
+      ? `${capFirst(formattedTitle)} - HTML, CSS, JS Editor - Atul Online IDE`
+      : "HTML, CSS, JS Editor - Atul Online IDE";
   }, [title]);
 
   const navigate = useNavigate();
@@ -1030,7 +1030,10 @@ const Editor = ({ isDarkMode, value, title, shareIdData }) => {
         if (data?.fileUrl) {
           const url = new URL(data.fileUrl);
           const shareId = url.pathname.split("/").pop();
-          const shareableLink = `${window.location.origin}/${shareId}`;
+          const shareableLink = new URL(
+            `${import.meta.env.BASE_URL}#/${shareId}`,
+            window.location.origin
+          ).toString();
 
           if (isLoggedIn) {
             try {
@@ -1335,3 +1338,5 @@ const Editor = ({ isDarkMode, value, title, shareIdData }) => {
 };
 
 export default Editor;
+
+

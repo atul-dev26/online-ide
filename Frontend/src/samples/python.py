@@ -28,7 +28,7 @@ square = lambda x: x * x
 
 # Main program
 if __name__ == "__main__":
-    print("Welcome to the Online IDE!")
+    print("Welcome to the Atul Online IDE!")
 
     person = Person("Glad", 20)
     person.greet()
@@ -49,3 +49,4 @@ if __name__ == "__main__":
     # Using the square lambda function
     number = 5
     print(f"The square of {number} is {square(number)}")
+

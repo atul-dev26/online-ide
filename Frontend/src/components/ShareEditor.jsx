@@ -284,7 +284,10 @@ const ShareEditor = ({ isDarkMode }) => {
   const handleCopyLink = async () => {
     if (!loading) {
       try {
-        const shareLink = new URL(`${window.location.origin}/${shareId}`);
+        const shareLink = new URL(
+          `${import.meta.env.BASE_URL}#/${shareId}`,
+          window.location.origin
+        );
         await navigator.clipboard.writeText(shareLink.toString());
       } catch (err) {
         Swal.fire({

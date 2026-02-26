@@ -4,7 +4,7 @@ import { createHtmlPlugin } from 'vite-plugin-html';
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: "/",
+  base: "/online-ide/",
   plugins: [react(),
     tailwindcss(),
     createHtmlPlugin({
