@@ -1,4 +1,4 @@
-# Atul Online IDE
+#  Online IDE
 
 Atul Online IDE is a secure coding platform that lets users run code, generate new code, refactor existing code, and share it with anyone.
 
@@ -305,5 +305,6 @@ Then enable Pages in repository settings:
 ![Register](Images/Register.png)
 
 ## License
+
 
 You can use this under the MIT License. See [LICENSE](LICENSE) for more details.
